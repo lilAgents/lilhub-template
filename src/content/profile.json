@@ -3,6 +3,8 @@
   "description": "Add a short bio here, then swap these starter links for your own.",
   "avatar": "/uploads/avatar-placeholder.svg",
   "showAttribution": true,
+  "kind": "person",
+  "agentReady": true,
   "theme": {
     "primary": "#6366F1",
     "secondary": "#4F46E5",

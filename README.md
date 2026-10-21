@@ -22,6 +22,16 @@ two ways.
 - **Locally:** run it on your machine (see below) and open
   `http://localhost:4321/admin` in Chrome, Edge, or Brave.
 
+## Agent-ready
+
+Your page also works for AI assistants. When someone asks ChatGPT, Claude, or Perplexity about you, those tools look for machine-readable versions of a page, so every lilHub publishes them automatically from the same `profile.json`:
+
+- `/llms.txt`: a short plain-text summary of who you are and every link, in the [llms.txt](https://llmstxt.org) format.
+- Structured data (schema.org `ProfilePage`) in the page itself, naming you or your business, your photo, your social profiles, and your contact details. Search engines read it too.
+- `/robots.txt`: welcomes crawlers and points them at your sitemap.
+
+Set "This page is for" to a person or a business in `/admin` so assistants describe you correctly. If you would rather AI tools leave your page alone, turn off "Agent-ready" in `/admin`: `robots.txt` then asks the AI crawlers to stay away and `/llms.txt` says so, while ordinary search still works.
+
 ## Run it locally
 
 ```sh

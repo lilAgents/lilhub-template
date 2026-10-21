@@ -635,6 +635,15 @@ collections:
                   - youtube
                   - zap
                   - zhihu
+          - { name: kind, label: "This page is for", widget: select, options: [{ label: "A person", value: "person" }, { label: "A business", value: "business" }], default: "person", required: false }
+          - {
+              name: agentReady,
+              label: "Agent-ready: let AI assistants read this page (recommended)",
+              hint: "Publishes a plain summary at /llms.txt so ChatGPT, Claude, and other assistants can tell people who you are and where to find you. Turn it off to ask AI tools to stay away.",
+              widget: boolean,
+              default: true,
+              required: false,
+            }
           - { name: metaTitle, label: "Meta Title (leave blank to use your name + lilHub)", widget: string, required: false }
           - { name: metaDescription, label: "Meta Description (leave blank to use your bio above)", widget: text, required: false }
           - name: verified

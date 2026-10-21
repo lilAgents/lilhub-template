@@ -5,6 +5,7 @@ import LinkCard from "../components/LinkCard.astro";
 import Footer from "../components/Footer.astro";
 import { bioToHtml, bioToPlain } from "../lib/bio.ts";
 import { resolveVerified } from "../lib/verified.ts";
+import { profileJsonLd } from "../lib/agent.ts";
 import profile from "../content/profile.json";
 
 // This is the linktree itself: the page each lilHub owner publishes. It reads
@@ -62,9 +63,12 @@ const metaDescription =
 // the script at the bottom of this file); a build-time "handle exists" check
 // would be spoofable, so we never rely on one.
 const verified = resolveVerified(profile as Record<string, unknown>);
+
+// Agent-ready: schema.org data naming the owner, their profiles and every link, for search engines and AI assistants (see src/lib/agent.ts). /llms.txt and /robots.txt are built from the same profile.
+const jsonLd = profileJsonLd(profile, Astro.site ?? new URL(Astro.url.origin), verified ? [verified.url] : []);
 ---
 
-<Layout title={metaTitle} description={metaDescription} ogImage="/og.png">
+<Layout title={metaTitle} description={metaDescription} ogImage="/og.png" jsonLd={jsonLd}>
   <div
     class="min-h-screen flex flex-col items-center justify-center py-8 px-4 bg-background text-foreground"
   >
